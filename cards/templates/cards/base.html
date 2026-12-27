@@ -1,10 +1,10 @@
 <!-- cards/templates/cards/base.html -->
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
-    <title>Flashcards</title>
+    <title>Fiches de français</title>
     <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 </head>
 
@@ -57,13 +57,24 @@
 </style>
 
 <body>
-    <header>
-        <h1>French Flashcards</h1>
-        {% include "cards/navigation.html" %}
-    </header>
+<header>
+    <h1>Fiches de français</h1>
+
+    {% include "cards/navigation.html" %}
+
+    <form action="{% url 'card-search' %}" method="get" role="search">
+        <input
+            type="search"
+            name="q"
+            placeholder="🔍 Rechercher dans les questions et réponses..."
+            value="{{ request.GET.q|default:'' }}"
+        >
+        <button type="submit">Rechercher</button>
+    </form>
+</header>
     <main>
         {% block content %}
-            <h2>Welcome to your Flashcards app!</h2>
+            <h2>Bienvenue dans votre application de fiches de révision !</h2>
         {% endblock content %}
     </main>
 </body>

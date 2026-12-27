@@ -1,20 +1,28 @@
-<!-- cards/templates/cards/card_form.html -->
-
 {% extends "cards/base.html" %}
 
 {% block content %}
 {% if card %}
-    <h2>🖋 Edit Card</h2>
+    <h2>🖋 Modifier la fiche</h2>
 {% else %}
-    <h2>📝 Create New Card</h2>
+    <h2>📝 Créer une nouvelle fiche</h2>
 {% endif %}
-    <form method="post">
-        {% csrf_token %}
-        {{ form.media }}
-        {{ form.as_p }}
-        <input type="submit" value="Save Card">
-    </form>
-    <a href="{% url 'card-list' %}">
-        Cancel
-    </a>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.media }}
+    {{ form.as_p }}
+
+    {% if form.duplicate_found %}
+        <p><strong>⚠️ Cette réponse existe déjà dans une autre fiche !</strong></p>
+        <button type="submit" name="confirm_duplicate" value="1">
+            Enregistrer quand même
+        </button>
+    {% else %}
+        <input type="submit" value="Enregistrer la fiche">
+    {% endif %}
+</form>
+
+<a href="{% url 'card-list' %}">
+    Annuler
+</a>
 {% endblock %}

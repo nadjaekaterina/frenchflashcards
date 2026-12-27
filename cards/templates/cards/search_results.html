@@ -1,0 +1,30 @@
+{% extends "cards/base.html" %}
+
+{% block content %}
+
+<h2>🔍 Résultats de recherche</h2>
+
+{% if query %}
+
+    <p>Résultats pour : <strong>{{ query }}</strong></p>
+
+    {% if card_list %}
+        <p>{{ card_list|length }} fiche(s) trouvée(s).</p>
+
+        {% for card in card_list %}
+            {% ifchanged card.box %}
+                <h3>Boîte n° {{ card.box }}</h3>
+            {% endifchanged %}
+
+            {% include "cards/card.html" %}
+        {% endfor %}
+
+    {% else %}
+        <p>Aucune fiche correspondante trouvée.</p>
+    {% endif %}
+
+{% else %}
+    <p>Saisissez un mot ou une expression pour rechercher dans vos fiches.</p>
+{% endif %}
+
+{% endblock content %}
